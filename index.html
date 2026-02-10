@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHIM — Plus qu'une peluche, une présence</title>
+<style>
+:root{
+  --rouge-vif:#FF0000;
+  --rose-valentine:#FF1493;
+  --rose-romantique:#FF69B4;
+  --rouge-passion:#DC143C;
+  --blanc:#FFFFFF;
+  --blanc-casse:#F5F5F5;
+}
+*{ margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Tahoma,system-ui,sans-serif; }
+html{ scroll-behavior:smooth; }
+body{ background:linear-gradient(180deg,var(--blanc),#fff5f8); color:#1a1a1a; overflow-x:hidden; position:relative; }
+
+/* CANVAS EN ARRIÈRE-PLAN COUVRANT TOUTE LA PAGE */
+canvas{ 
+  position:fixed; 
+  top:0; 
+  left:0; 
+  width:100%; 
+  height:100%; 
+  z-index:0; 
+  pointer-events:none; 
+}
+
+section,.footer-sign{ position:relative; z-index:1; }
+.wrapper{ max-width:1100px; margin:0 auto; padding:0; }
+section{ min-height:100vh; display:flex; align-items:center; justify-content:center; padding:80px 30px; }
+#hero,#prix,#cta{ padding:30px 30px; min-height:100vh; }
+
+/* HERO */
+#hero{ background:linear-gradient(135deg,var(--rose-valentine),var(--rouge-passion)); color:var(--blanc); text-align:center; flex-direction:column; gap:0; }
+.hero-title{ font-size:clamp(2.5rem,7vw,4.5rem); font-weight:900; margin-bottom:16px; opacity:0; transform:translateY(30px); animation:fadeUp 1.2s ease forwards; }
+.hero-subtitle{ font-size:clamp(1.2rem,3vw,1.8rem); margin-bottom:30px; opacity:0; transform:translateY(30px); animation:fadeUp 1.2s ease 0.4s forwards; font-weight:300; }
+@keyframes fadeUp{ to{ opacity:1; transform:translateY(0) } }
+.peluche-wrapper-hero{ position:relative; display:inline-block; margin:20px auto; }
+.peluche-hero{ width:clamp(180px,30vw,300px); display:block; filter:drop-shadow(0 30px 60px rgba(0,0,0,0.4)); animation:float 5s ease-in-out infinite; cursor:pointer; transition:transform 0.6s cubic-bezier(0.34,1.56,0.64,1); border-radius:50%; }
+.peluche-hero:hover{ transform:scale(1.12) rotate(-5deg); }
+@keyframes float{ 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(-22px) } }
+
+/* CŒURS BATTANTS - Repositionnés au centre/poitrine de la peluche */
+.heart-pulse{ 
+  position:absolute; 
+  font-size:2.8rem; 
+  animation:heartbeat 1.2s ease-in-out infinite; 
+  filter:drop-shadow(0 8px 20px rgba(255,255,255,0.6)); 
+  pointer-events:none;
+  top:50%;
+  left:50%;
+  transform:translate(-50%, -50%);
+}
+.heart-pulse:nth-child(2){ animation-delay:0.6s; }
+
+@keyframes heartbeat{ 
+  0%, 100%{ transform:translate(-50%, -50%) scale(1); }
+  10%{ transform:translate(-50%, -50%) scale(1.3); }
+  20%{ transform:translate(-50%, -50%) scale(1); }
+  30%{ transform:translate(-50%, -50%) scale(1.3); }
+  40%{ transform:translate(-50%, -50%) scale(1); }
+}
+
+.cta-hero{ margin-top:24px; padding:18px 48px; background:var(--blanc); color:var(--rouge-passion); border:none; border-radius:50px; font-size:1.25rem; font-weight:700; cursor:pointer; box-shadow:0 20px 50px rgba(0,0,0,0.3); transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1); }
+.cta-hero:hover{ transform:translateY(-8px) scale(1.08); box-shadow:0 30px 70px rgba(255,255,255,0.4); }
+
+/* POURQUOI */
+#pourquoi{ background:var(--blanc-casse); flex-direction:column; }
+.section-title{ font-size:clamp(2rem,5vw,3.2rem); color:var(--rouge-passion); text-align:center; margin-bottom:60px; font-weight:800; }
+.emotion-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:40px; width:100%; max-width:1100px; }
+.emotion-card{ background:var(--blanc); padding:40px; border-radius:25px; text-align:center; box-shadow:0 15px 40px rgba(255,20,147,0.15); transition:all 0.5s cubic-bezier(0.34,1.56,0.64,1); cursor:pointer; border:3px solid transparent; position:relative; overflow:hidden; }
+.emotion-card::before{ content:''; position:absolute; top:0; left:0; right:0; height:6px; background:linear-gradient(90deg,var(--rose-valentine),var(--rouge-vif)); transform:scaleX(0); transform-origin:left; transition:transform 0.6s ease; }
+.emotion-card:hover{ transform:translateY(-12px); border-color:var(--rose-valentine); box-shadow:0 25px 60px rgba(255,20,147,0.3); }
+.emotion-card:hover::before{ transform:scaleX(1); }
+.emotion-icon{ font-size:4rem; margin-bottom:25px; }
+.emotion-card h3{ font-size:1.5rem; color:var(--rouge-passion); margin-bottom:18px; }
+.emotion-card p{ font-size:1.05rem; line-height:1.7; color:#444; }
+
+/* PRÉSENTATION */
+#presentation{ background:var(--blanc); }
+.presentation-content{ display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; max-width:1100px; }
+.presentation-image img{ width:100%; border-radius:30px; box-shadow:0 30px 70px rgba(255,20,147,0.3); transition:transform 0.6s ease; }
+.presentation-image:hover img{ transform:scale(1.05) rotate(2deg); }
+.presentation-text h2{ font-size:clamp(2rem,4vw,2.8rem); color:var(--rouge-passion); margin-bottom:28px; font-weight:800; }
+.presentation-text p{ font-size:1.15rem; line-height:1.8; margin-bottom:20px; color:#333; }
+.presentation-highlight{ background:linear-gradient(135deg,var(--rose-valentine),var(--rouge-vif)); color:var(--blanc); padding:28px; border-radius:20px; margin-top:28px; font-size:1.25rem; font-weight:600; text-align:center; box-shadow:0 15px 40px rgba(255,20,147,0.3); }
+
+/* BÉNÉFICES */
+#benefices{ background:var(--blanc-casse); flex-direction:column; }
+.benefice-list{ width:100%; max-width:900px; }
+.benefice-item{ background:var(--blanc); padding:32px; margin-bottom:28px; border-radius:20px; border-left:6px solid var(--rose-valentine); box-shadow:0 10px 30px rgba(255,20,147,0.1); transition:all 0.4s ease; cursor:pointer; user-select:none; }
+.benefice-item:hover{ transform:translateX(12px); box-shadow:0 15px 45px rgba(255,20,147,0.25); }
+.benefice-item h3{ font-size:1.6rem; color:var(--rouge-passion); margin-bottom:12px; display:flex; align-items:center; gap:15px; }
+.benefice-item h3 .icon{ font-size:2.2rem; }
+.benefice-item p{ font-size:1.1rem; line-height:1.7; color:#555; }
+.benefice-reveal{ margin-top:18px; padding:18px; background:rgba(255,20,147,0.08); border-radius:12px; font-style:italic; color:var(--rouge-passion); font-weight:600; font-size:1.05rem; max-height:0; overflow:hidden; opacity:0; transition:max-height 0.6s ease, opacity 0.5s ease; }
+.benefice-item.revealed .benefice-reveal{ max-height:200px; opacity:1; }
+
+/* PRIX */
+#prix{ background:linear-gradient(135deg,var(--rouge-passion),var(--rose-valentine)); color:var(--blanc); flex-direction:column; text-align:center; gap:30px; }
+.prix-container{ background:rgba(255,255,255,0.15); backdrop-filter:blur(15px); padding:50px 60px; border-radius:30px; border:3px solid rgba(255,255,255,0.3); max-width:580px; width:100%; }
+.prix-badge{ display:inline-block; background:var(--blanc); color:var(--rouge-passion); padding:10px 32px; border-radius:50px; font-weight:700; font-size:1.05rem; margin-bottom:24px; letter-spacing:1px; }
+.prix-montant{ font-size:clamp(4rem,10vw,6.5rem); font-weight:900; margin:20px 0; line-height:1; }
+.prix-description{ font-size:1.2rem; margin-bottom:20px; opacity:0.95; line-height:1.9; }
+.prix-small{ font-size:0.95rem; opacity:0.8; font-style:italic; line-height:1.6; }
+
+/* RÉASSURANCE */
+#reassurance{ background:var(--blanc); flex-direction:column; }
+.reassurance-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:35px; max-width:1100px; width:100%; }
+.reassurance-item{ text-align:center; padding:38px 22px; background:var(--blanc-casse); border-radius:20px; transition:all 0.4s ease; }
+.reassurance-item:hover{ transform:translateY(-8px); background:var(--blanc); box-shadow:0 15px 40px rgba(255,20,147,0.2); }
+.reassurance-icon{ font-size:3.5rem; margin-bottom:18px; }
+.reassurance-item h3{ font-size:1.35rem; color:var(--rouge-passion); margin-bottom:12px; font-weight:700; }
+.reassurance-item p{ color:#555; line-height:1.6; font-size:1rem; }
+
+/* AVIS */
+#avis{ background:var(--blanc-casse); flex-direction:column; overflow:hidden; }
+.avis-scroll{ display:flex; gap:28px; overflow-x:auto; padding:40px 10px; scroll-snap-type:x mandatory; scrollbar-width:none; max-width:100vw; cursor:grab; }
+.avis-scroll:active{ cursor:grabbing; }
+.avis-scroll::-webkit-scrollbar{ display:none; }
+.avis-card{ min-width:370px; background:linear-gradient(135deg,var(--rose-romantique),var(--rose-valentine)); color:var(--blanc); padding:38px; border-radius:25px; scroll-snap-align:start; box-shadow:0 20px 50px rgba(255,20,147,0.35); flex-shrink:0; transition:transform 0.3s ease; }
+.avis-card:hover{ transform:translateY(-6px); }
+.avis-header{ display:flex; align-items:center; gap:18px; margin-bottom:22px; }
+.avis-avatar{ width:64px; height:64px; background:var(--blanc); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:2rem; flex-shrink:0; }
+.avis-name{ font-weight:700; font-size:1.2rem; }
+.avis-stars{ font-size:1.4rem; margin-bottom:18px; }
+.avis-text{ font-size:1.1rem; line-height:1.7; font-style:italic; margin-bottom:18px; }
+.avis-moment{ padding-top:18px; border-top:2px solid rgba(255,255,255,0.3); font-weight:600; font-size:0.95rem; }
+
+/* CTA */
+#cta{ background:linear-gradient(135deg,var(--rouge-vif),var(--rose-valentine)); color:var(--blanc); flex-direction:column; text-align:center; gap:0; }
+.cta-content{ display:flex; flex-direction:column; align-items:center; }
+.cta-content h2{ font-size:clamp(2.2rem,6vw,4rem); margin-bottom:24px; font-weight:900; }
+.cta-emotion{ font-size:clamp(1.2rem,3vw,1.7rem); margin-bottom:40px; opacity:0.95; max-width:780px; line-height:1.7; }
+.cta-final-btn{ background:var(--blanc); color:var(--rouge-passion); border:none; padding:24px 58px; font-size:1.45rem; font-weight:900; border-radius:60px; cursor:pointer; box-shadow:0 30px 80px rgba(0,0,0,0.4); transition:all 0.5s cubic-bezier(0.34,1.56,0.64,1); position:relative; overflow:hidden; }
+.cta-final-btn::after{ content:''; position:absolute; inset:0; background:linear-gradient(45deg,var(--rose-romantique),var(--rouge-vif)); opacity:0; transition:opacity 0.4s ease; border-radius:60px; }
+.cta-final-btn:hover{ transform:scale(1.12) translateY(-8px); box-shadow:0 40px 100px rgba(255,255,255,0.4); color:var(--blanc); }
+.cta-final-btn:hover::after{ opacity:1; }
+.cta-final-btn span{ position:relative; z-index:2; }
+.cta-garantie{ margin-top:32px; font-size:1.05rem; opacity:0.9; line-height:1.9; }
+
+/* FOOTER */
+.footer-sign{ text-align:center; padding:40px 20px; font-size:1rem; opacity:0.55; font-style:italic; background:var(--blanc); }
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  section{ padding:60px 20px; }
+  #hero,#prix,#cta{ padding:30px 20px; }
+  .presentation-content{ grid-template-columns:1fr; gap:40px; }
+  .emotion-grid,.reassurance-grid{ grid-template-columns:1fr; }
+  .prix-container{ padding:40px 25px; }
+  .avis-card{ min-width:310px; padding:28px; }
+  .cta-final-btn{ padding:20px 40px; font-size:1.25rem; }
+  .heart-pulse{ font-size:2rem; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="animation"></canvas>
+
+<!-- 1. HERO -->
+<section id="hero">
+  <h1 class="hero-title">Quand elle pense à toi</h1>
+  <p class="hero-subtitle">quelque chose peut rester avec elle</p>
+  <div class="peluche-wrapper-hero">
+    <img src="chal2.png" alt="CHIM" class="peluche-hero" id="pelucheHero">
+    <div class="heart-pulse">❤️</div>
+    <div class="heart-pulse">💕</div>
+  </div>
+  <button class="cta-hero" onclick="goTo('pourquoi')">Découvrir CHIM ↓</button>
+</section>
+
+<!-- 2. POURQUOI -->
+<section id="pourquoi">
+  <div class="wrapper">
+    <h2 class="section-title">Pourquoi CHIM n'est pas une peluche ordinaire</h2>
+    <div class="emotion-grid">
+      <div class="emotion-card">
+        <div class="emotion-icon">💭</div>
+        <h3>Elle pense à toi</h3>
+        <p>Quand tu n'es pas là, CHIM devient le pont entre vous deux. Un objet qui garde ta présence.</p>
+      </div>
+      <div class="emotion-card">
+        <div class="emotion-icon">🌙</div>
+        <h3>Les nuits seules</h3>
+        <p>Lors des voyages, des absences, des soirées difficiles — CHIM est là. Doux, réconfortant, constant.</p>
+      </div>
+      <div class="emotion-card">
+        <div class="emotion-icon">📸</div>
+        <h3>Un souvenir vivant</h3>
+        <p>Dans 10 ans, elle se souviendra. Pas du prix, mais du moment où tu lui as offert quelque chose qui comprend.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. PRÉSENTATION -->
+<section id="presentation">
+  <div class="presentation-content">
+    <div class="presentation-image">
+      <img src="ch.jpeg" alt="CHIM en détail">
+    </div>
+    <div class="presentation-text">
+      <h2>CHIM : Douceur et présence</h2>
+      <p>✨ <strong>Texture velours ultra-douce</strong> — Impossible de ne pas la serrer</p>
+      <p>🎨 <strong>Couleurs apaisantes</strong> — Rose tendre et blanc pur</p>
+      <p>👁️ <strong>Regard expressif</strong> — Des yeux qui racontent une histoire</p>
+      <p>💝 <strong>Taille parfaite</strong> — Ni trop grande, ni trop petite. Juste bien.</p>
+      <div class="presentation-highlight">
+        "Ce n'est pas ce qu'elle voit. C'est ce qu'elle ressent quand elle la serre."
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. BÉNÉFICES -->
+<section id="benefices">
+  <div class="wrapper">
+    <h2 class="section-title">Ce que CHIM va changer</h2>
+    <div class="benefice-list">
+      <div class="benefice-item">
+        <h3><span class="icon">🛌</span> Les nuits deviennent plus douces</h3>
+        <p>Quand tu n'es pas là pour la rassurer, CHIM prend le relais. Une présence physique qui apaise.</p>
+        <div class="benefice-reveal">💡 Elle dormira mieux. Et tu le verras dans ses messages du matin.</div>
+      </div>
+      <div class="benefice-item">
+        <h3><span class="icon">💬</span> Un langage secret entre vous</h3>
+        <p>"CHIM me manque" devient votre façon de dire "Tu me manques" sans le dire directement.</p>
+        <div class="benefice-reveal">💡 Vous aurez votre propre code. Quelque chose que personne d'autre ne comprendra.</div>
+      </div>
+      <div class="benefice-item">
+        <h3><span class="icon">📷</span> Des photos qu'elle gardera pour toujours</h3>
+        <p>CHIM dans son sac, sur son bureau, dans son lit. Chaque photo raconte votre histoire.</p>
+        <div class="benefice-reveal">💡 Dans 20 ans, elle regardera ces photos et sourira.</div>
+      </div>
+      <div class="benefice-item">
+        <h3><span class="icon">💝</span> La preuve que tu l'écoutes vraiment</h3>
+        <p>Ce n'est pas un cadeau générique. C'est un geste qui dit : "Je sais ce dont tu as besoin."</p>
+        <div class="benefice-reveal">💡 Elle te dira : "C'est le cadeau le plus attentionné qu'on m'ait jamais fait."</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. PRIX -->
+<section id="prix">
+  <h2 class="section-title" style="color:var(--blanc)">Une présence éternelle</h2>
+  <div class="prix-container">
+    <div class="prix-badge">OFFRE SAINT-VALENTIN</div>
+    <div class="prix-montant">49€</div>
+    <p class="prix-description">
+      ✓ Livraison gratuite avant le 14 février<br>
+      ✓ Emballage cadeau premium inclus<br>
+      ✓ Carte message personnalisée
+    </p>
+    <p class="prix-small">Le prix d'un restaurant pour deux.<br>Sauf que le restaurant dure 2h. CHIM dure toute une vie.</p>
+  </div>
+</section>
+
+<!-- 6. RÉASSURANCE -->
+<section id="reassurance">
+  <div class="wrapper">
+    <h2 class="section-title">Tu peux commander en toute confiance</h2>
+    <div class="reassurance-grid">
+      <div class="reassurance-item">
+        <div class="reassurance-icon">🔒</div>
+        <h3>Paiement sécurisé</h3>
+        <p>Cryptage SSL. Tes données bancaires sont 100% protégées.</p>
+      </div>
+      <div class="reassurance-item">
+        <div class="reassurance-icon">📦</div>
+        <h3>Livraison garantie</h3>
+        <p>Commandé avant le 10/02 = livré le 13/02. Sinon, remboursé intégralement.</p>
+      </div>
+      <div class="reassurance-item">
+        <div class="reassurance-icon">💝</div>
+        <h3>Emballage premium</h3>
+        <p>Boîte cadeau rose + ruban satiné. Prêt à offrir sans rien faire.</p>
+      </div>
+      <div class="reassurance-item">
+        <div class="reassurance-icon">↩️</div>
+        <h3>Satisfait ou remboursé</h3>
+        <p>30 jours pour changer d'avis. Retour gratuit, aucune question.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. AVIS -->
+<section id="avis">
+  <div class="wrapper">
+    <h2 class="section-title">Ce qu'elles ont ressenti</h2>
+    <div class="avis-scroll" id="avisScroll">
+      <div class="avis-card">
+        <div class="avis-header">
+          <div class="avis-avatar">👩🏻</div>
+          <div><div class="avis-name">Sarah, 25 ans</div><div class="avis-stars">⭐⭐⭐⭐⭐</div></div>
+        </div>
+        <p class="avis-text">"Mon copain m'a offert CHIM avant de partir en voyage de 3 semaines. Je dors avec tous les soirs. J'ai mis son parfum dessus. C'est comme s'il était là."</p>
+        <div class="avis-moment">💭 "Je ne savais pas qu'une peluche pouvait autant compter."</div>
+      </div>
+      <div class="avis-card">
+        <div class="avis-header">
+          <div class="avis-avatar">👩🏽</div>
+          <div><div class="avis-name">Léa, 28 ans</div><div class="avis-stars">⭐⭐⭐⭐⭐</div></div>
+        </div>
+        <p class="avis-text">"Relation longue distance. CHIM est sur mon bureau pendant chaque visio. Mon copain la voit toujours en arrière-plan. C'est devenu NOTRE symbole."</p>
+        <div class="avis-moment">💭 "CHIM nous rappelle qu'on est ensemble même séparés."</div>
+      </div>
+      <div class="avis-card">
+        <div class="avis-header">
+          <div class="avis-avatar">👩🏾</div>
+          <div><div class="avis-name">Maya, 23 ans</div><div class="avis-stars">⭐⭐⭐⭐⭐</div></div>
+        </div>
+        <p class="avis-text">"J'ai pleuré quand je l'ai ouvert. Pas parce que c'était mignon, mais parce qu'il avait écrit : 'Pour les nuits où je te manque'. Il a COMPRIS."</p>
+        <div class="avis-moment">💭 "Meilleur cadeau de Saint-Valentin de ma vie."</div>
+      </div>
+      <div class="avis-card">
+        <div class="avis-header">
+          <div class="avis-avatar">👩🏼</div>
+          <div><div class="avis-name">Chloé, 30 ans</div><div class="avis-stars">⭐⭐⭐⭐⭐</div></div>
+        </div>
+        <p class="avis-text">"Mon mari voyage beaucoup. CHIM est devenu ma constante. Je l'emmène partout. Même en déplacement pro. Ça fait sourire mes collègues mais je m'en fiche."</p>
+        <div class="avis-moment">💭 "CHIM a 2 ans maintenant. Jamais je ne m'en séparerai."</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. CTA FINAL -->
+<section id="cta">
+  <div class="cta-content">
+    <h2>Prêt à créer ce souvenir ?</h2>
+    <p class="cta-emotion">
+      Dans 10 ans, elle ne se souviendra peut-être pas du restaurant.<br>
+      Mais elle se souviendra de CHIM.<br>
+      Et de toi qui l'as compris.
+    </p>
+    <button class="cta-final-btn" id="ctaBtn"><span>❤️ Offrir CHIM maintenant</span></button>
+    <p class="cta-garantie">✓ Livraison avant le 14 février &nbsp;|&nbsp; ✓ Satisfait ou remboursé 30 jours &nbsp;|&nbsp; ✓ Paiement 100% sécurisé</p>
+  </div>
+</section>
+
+<div class="footer-sign">Pensé pour faire ressentir, pas pour vendre.</div>
+
+<script>
+/* ===== CANVAS : ANIMATIONS SUR TOUTE LA PAGE ===== */
+const canvas = document.getElementById('animation');
+const ctx    = canvas.getContext('2d');
+let W, H, particles = [];
+
+function resize(){
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+
+resize();
+window.addEventListener('resize', resize);
+
+// GÉNÉRATION INITIALE
+for(let i = 0; i < 40; i++){
+  particles.push(new Particle('heart'));
+  particles.push(new Particle('flower'));
+}
+
+// Classe Particle pour cœurs (montants) et fleurs (tombantes)
+class Particle {
+  constructor(type){
+    this.type = type;
+    this.reset();
+  }
+  reset(){
+    this.x = Math.random() * W;
+    
+    // CŒURS : partent du BAS de l'écran
+    // FLEURS : partent du HAUT de l'écran
+    if(this.type === 'heart'){
+      this.y = H + 50; // Sous l'écran
+    } else {
+      this.y = -50; // Au-dessus de l'écran
+    }
+    
+    this.speed  = 1.2 + Math.random() * 1.8;
+    this.char   = this.type === 'heart' ? (Math.random() > 0.5 ? '❤️' : '💕') : (Math.random() > 0.5 ? '🌸' : '🌺');
+    this.alpha  = 0.5 + Math.random() * 0.4;
+    this.size   = 28 + Math.random() * 28;
+    this.wobble = (Math.random() - 0.5) * 3;
+    this.angle  = 0;
+    this.spin   = (Math.random() - 0.5) * 0.06;
+  }
+  
+  update(){
+    this.angle += this.spin;
+    this.x += Math.sin(this.angle) * this.wobble;
+    
+    // CŒURS montent (vers le haut), FLEURS descendent (vers le bas)
+    if(this.type === 'heart'){
+      this.y -= this.speed; // Montent
+    } else {
+      this.y += this.speed; // Descendent
+    }
+  }
+  
+  draw(){
+    ctx.save();
+    ctx.globalAlpha = this.alpha;
+    ctx.font = `${this.size}px serif`;
+    ctx.fillText(this.char, this.x, this.y);
+    ctx.restore();
+  }
+  
+  isDead(){
+    // CŒURS meurent quand ils sortent en HAUT
+    // FLEURS meurent quand elles sortent en BAS
+    if(this.type === 'heart'){
+      return this.y < -80;
+    } else {
+      return this.y > H + 80;
+    }
+  }
+}
+
+// Fonction pour créer plusieurs particules d'un coup (burst)
+function spawnBurst(n, type){
+  for(let i = 0; i < n; i++){
+    particles.push(new Particle(type));
+  }
+}
+
+// Boucle d'animation principale
+(function loop(){
+  ctx.clearRect(0, 0, W, H);
+  
+  // Mise à jour et dessin de toutes les particules
+  for(let i = particles.length - 1; i >= 0; i--){
+    particles[i].update();
+    particles[i].draw();
+    
+    // Suppression des particules mortes
+    if(particles[i].isDead()){
+      particles.splice(i, 1);
+    }
+  }
+  
+  // Génération continue - effet Saint-Valentin bien visible
+  if(Math.random() < 0.2) particles.push(new Particle('heart'));
+  if(Math.random() < 0.2) particles.push(new Particle('flower'));
+  
+  requestAnimationFrame(loop);
+})();
+
+/* ===== SCROLL FLUIDE ===== */
+function goTo(id){
+  document.getElementById(id).scrollIntoView({ behavior:'smooth' });
+}
+
+/* ===== BÉNÉFICES TOGGLE ===== */
+document.querySelectorAll('.benefice-item').forEach(item => {
+  item.addEventListener('click', () => item.classList.toggle('revealed'));
+});
+
+/* ===== AVIS DRAG-TO-SCROLL ===== */
+const scroll = document.getElementById('avisScroll');
+let isDown = false, startX, scrollLeft;
+scroll.addEventListener('mousedown',  e => { 
+  isDown = true; 
+  startX = e.pageX - scroll.offsetLeft; 
+  scrollLeft = scroll.scrollLeft; 
+});
+scroll.addEventListener('mouseleave', () => isDown = false);
+scroll.addEventListener('mouseup',    () => isDown = false);
+scroll.addEventListener('mousemove',  e => {
+  if(!isDown) return;
+  e.preventDefault();
+  scroll.scrollLeft = scrollLeft - (e.pageX - scroll.offsetLeft - startX) * 1.8;
+});
+
+/* ===== CTA BOUTON FEEDBACK ===== */
+document.getElementById('ctaBtn').addEventListener('click', function(){
+  spawnBurst(40, 'heart');
+  const btn = this;
+  btn.querySelector('span').textContent = '🎁 Commande en cours…';
+  btn.style.background = 'var(--blanc-casse)';
+  setTimeout(() => {
+    btn.querySelector('span').textContent = '❤️ Offrir CHIM maintenant';
+    btn.style.background = 'var(--blanc)';
+  }, 2500);
+});
+
+/* ===== PELUCHE DOUBLE-CLIC + DOUBLE-TAP MOBILE ===== */
+const pelucheEl = document.getElementById('pelucheHero');
+pelucheEl.addEventListener('dblclick', () => { 
+  spawnBurst(50,'heart'); 
+  spawnBurst(20,'flower'); 
+});
+
+let tapCount = 0, tapTimer;
+pelucheEl.addEventListener('touchend', () => {
+  tapCount++;
+  if(tapCount === 1) tapTimer = setTimeout(() => tapCount = 0, 400);
+  if(tapCount >= 2){ 
+    clearTimeout(tapTimer); 
+    tapCount = 0; 
+    spawnBurst(50,'heart'); 
+    spawnBurst(20,'flower'); 
+  }
+});
+
+/* ===== SCROLL REVEAL ===== */
+const revealEls = document.querySelectorAll('.emotion-card, .benefice-item, .reassurance-item, .avis-card');
+const observer  = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.style.opacity   = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.12 });
+
+revealEls.forEach(el => {
+  el.style.opacity    = '0';
+  el.style.transform  = 'translateY(30px)';
+  el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
